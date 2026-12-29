@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Make YouTube Videos for $0.36 on an 8 GB Mac mini</title>
+<meta name="description" content="Notes in, finished video out: what a one-person video pipeline costs on an M1 Mac mini, which steps are paid, and the five things that went wrong.">
+<link rel="canonical" href="https://automatesolo-blog.github.io/how-i-make-youtube-videos-for-0-36-on-an-8-gb-mac-mini/">
+<meta property="og:title" content="How I Make YouTube Videos for $0.36 on an 8 GB Mac mini">
+<meta property="og:description" content="Notes in, finished video out: what a one-person video pipeline costs on an M1 Mac mini, which steps are paid, and the five things that went wrong.">
+<meta property="og:url" content="https://automatesolo-blog.github.io/how-i-make-youtube-videos-for-0-36-on-an-8-gb-mac-mini/">
+<meta property="og:image" content="https://automatesolo-blog.github.io/how-i-make-youtube-videos-for-0-36-on-an-8-gb-mac-mini/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="AutomateSolo" href="../feed.xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"AutomateSolo","url":"https://www.youtube.com/@AutomateSolo"},"datePublished":"2026-12-29T09:36:57Z","description":"Notes in, finished video out: what a one-person video pipeline costs on an M1 Mac mini, which steps are paid, and the five things that went wrong.","headline":"How I Make YouTube Videos for $0.36 on an 8 GB Mac mini","image":"https://automatesolo-blog.github.io/how-i-make-youtube-videos-for-0-36-on-an-8-gb-mac-mini/cover.png","url":"https://automatesolo-blog.github.io/how-i-make-youtube-videos-for-0-36-on-an-8-gb-mac-mini/"}</script>
+</head>
+<body style="--brand:rgb(255,138,61)">
+<header class="top"><div class="wrap wide"><a class="name" href="../">AUTOMATESOLO</a><a href="https://www.youtube.com/@AutomateSolo">YouTube</a></div></header>
+<main><article>
+<div class="hero"><div class="wrap"><h1>How I Make YouTube Videos for $0.36 on an 8 GB Mac mini</h1><p class="meta"><time datetime="2026-12-29T09:36:57Z">December 29, 2026</time></p></div></div>
+<div class="wrap">
+<div class="box"><strong>The short answer</strong><p>One long video and three Shorts cost me $0.36 in paid services. Only two steps are paid: writing the script and translating it. Voice, pictures, captions and encoding all run on my own 8 GB Mac mini.</p></div>
+<h2>The problem</h2>
+<p>I run things alone. I wanted a YouTube channel, but scripting, voice, editing, captions and uploading by hand is too much work for one person. I also did not want a stack of monthly subscriptions.</p>
+<p>So I built a program called Omni. It turns my notes into a long video, Shorts, captions, a thumbnail and Korean subtitles. It is written in Rust, a programming language. Claude Code, an AI coding assistant, wrote the code while I made the decisions.</p>
+<h2>What one video package costs</h2>
+<p>The first full package was a 6 minute 42 second video and three Shorts of about 43 seconds each. The script cost $0.23 and the Korean translation $0.13. Everything else was $0.</p>
+<p>At two videos a week, that is about $2.90 a month. So it is close to zero, not zero. The Mac itself, electricity and the AI coding assistant are not included, and I did not measure the electricity.</p>
+<figure><img src="scene-2.png" width="1280" height="600" loading="lazy" alt="Chart: Cost per package by step. Script 23 cents, Korean translation 13 cents, Voice 0 cents, Captions, visuals, encoding 0 cents"></figure>
+<h2>How the pipeline works</h2>
+<p>The job is split into steps, and each step does one thing:</p>
+<ul><li>Notes: I write down what I built, with real numbers.</li><li>Script: Claude, a paid AI service, turns the notes into a script.</li><li>Voice: Kokoro, a small open source voice model, reads it on my Mac.</li><li>Pictures and captions: my own program draws them.</li><li>Video: ffmpeg, a free video tool, puts it all together.</li><li>Review: I look at the result. Nothing is uploaded until I approve it.</li></ul>
+<figure><img src="scene-6.png" width="1280" height="600" loading="lazy" alt="From notes to video. Notes: Real numbers first, then Script: Claude, paid, then Voice: Kokoro, runs locally, then Visuals, captions: Drawn by Rust program, then Video: ffmpeg, free"></figure>
+<h2>Yes, 8 GB of memory is enough</h2>
+<p>The local AI voice needed about 1.2 GB of memory at its peak. With the Mac&#39;s built-in robotic voice it was about 0.13 GB. Making the whole package took about 7 minutes.</p>
+<figure><img src="scene-9.png" width="1280" height="600" loading="lazy" alt="Chart: Peak memory. Robotic voice 0.13 GB, Local AI voice 1.2 GB, Mac memory 8 GB"></figure>
+<h2>What went wrong</h2>
+<p>Five things failed on the way:</p>
+<ul><li>The caption tool was missing. My copy of ffmpeg was built without its text features. Now my program draws every caption as a transparent picture and ffmpeg only lays it on top.</li><li>The AI changed quotes. Two sentences in a news script were shown as direct quotes but had been reworded. I corrected them and added a check that compares every credited quote with the source, letter by letter.</li><li>It picked a rumor. The top story was a social media post with accusations and no article to read. Now it skips stories when it cannot read enough of the article.</li><li>The voice paused too long. A 45 second sample had six gaps longer than 0.8 seconds. The program now trims the silence around every clip and adds one short, even pause.</li><li>I built the wrong channel. The system made a full news video, and I rejected it. News that an AI summarizes is something anyone can make. I kept the engine and changed what goes into it: things I actually built or measured.</li></ul>
+<figure><img src="scene-18.png" width="1280" height="600" loading="lazy" alt="Long gaps in 45s sample. Before: 6 gaps. After trimming: 1 gap."></figure>
+<h2>What it does not do</h2>
+<p>It does not decide what is true. The quote check only catches quotes, not exaggeration, so a person still approves every video.</p>
+<p>It does not guarantee views either. The channel was brand new when I made this: zero videos, zero subscribers, no revenue. This is a build log, not a success story. I also did not track the hours it took to build.</p>
+<h2>How to copy the idea without writing code</h2>
+<p>The most useful thing to try today is a list. Take one weekly task, write down its steps, and mark each step as one of three:</p>
+<ul><li>Free on my computer.</li><li>Needs a paid service.</li><li>Needs me.</li></ul>
+<h2>Start with the notes</h2>
+<p>For me, only two steps needed a paid service. Run the rest with free tools, put one approve button before anything goes public, and write your notes with real numbers first. The AI only turns the notes into a script.</p>
+<figure><img src="scene-24.png" width="1280" height="600" loading="lazy" alt="Copy the idea. Split it: One job, many steps, then Mark paid steps: Only writing and translating, then Run rest locally: Kokoro and ffmpeg"></figure>
+</div></article></main>
+<footer class="end"><div class="wrap">
+<p>Automation for people who run a business alone. Built for real, measured, with the receipt.</p>
+<p>Posts are written with AI from the owner's own build notes, checked against those notes, and approved by the owner before they go online.</p>
+<p><a href="../feed.xml">Feed</a></p>
+</div></footer>
+</body>
+</html>

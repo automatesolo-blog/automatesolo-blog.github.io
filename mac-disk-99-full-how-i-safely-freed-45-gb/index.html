@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Disk 99% Full? How I Safely Freed 45 GB</title>
+<meta name="description" content="My Mac mini had 2.8 GB left. I measured first, checked four things before deleting, and ended with 48.4 GB free. Here is the method, step by step.">
+<link rel="canonical" href="https://automatesolo-blog.github.io/mac-disk-99-full-how-i-safely-freed-45-gb/">
+<meta property="og:title" content="Mac Disk 99% Full? How I Safely Freed 45 GB">
+<meta property="og:description" content="My Mac mini had 2.8 GB left. I measured first, checked four things before deleting, and ended with 48.4 GB free. Here is the method, step by step.">
+<meta property="og:url" content="https://automatesolo-blog.github.io/mac-disk-99-full-how-i-safely-freed-45-gb/">
+<meta property="og:image" content="https://automatesolo-blog.github.io/mac-disk-99-full-how-i-safely-freed-45-gb/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="AutomateSolo" href="../feed.xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"AutomateSolo","url":"https://www.youtube.com/@AutomateSolo"},"datePublished":"2026-12-29T09:36:58Z","description":"My Mac mini had 2.8 GB left. I measured first, checked four things before deleting, and ended with 48.4 GB free. Here is the method, step by step.","headline":"Mac Disk 99% Full? How I Safely Freed 45 GB","image":"https://automatesolo-blog.github.io/mac-disk-99-full-how-i-safely-freed-45-gb/cover.png","url":"https://automatesolo-blog.github.io/mac-disk-99-full-how-i-safely-freed-45-gb/"}</script>
+</head>
+<body style="--brand:rgb(61,230,124)">
+<header class="top"><div class="wrap wide"><a class="name" href="../">AUTOMATESOLO</a><a href="https://www.youtube.com/@AutomateSolo">YouTube</a></div></header>
+<main><article>
+<div class="hero"><div class="wrap"><h1>Mac Disk 99% Full? How I Safely Freed 45 GB</h1><p class="meta"><time datetime="2026-12-29T09:36:58Z">December 29, 2026</time></p></div></div>
+<div class="wrap">
+<div class="box"><strong>The short answer</strong><p>Measure before you delete. On my Mac, about 45 GB was build files that programs can make again. Removing them took free space from 2.8 GB to 48.4 GB, and the only cost is that the next builds are slower.</p></div>
+<h2>The problem</h2>
+<p>My Mac mini has a 228 GB disk. It was 99 percent full, with 2.8 GB left. Making videos and programs needs room, so I had to find out where the space went.</p>
+<figure><img src="scene-2.png" width="1280" height="600" loading="lazy" alt="How full the disk was. Disk size: 228 GB. Free space: 2.8 GB."></figure>
+<h2>Step one: measure, delete nothing</h2>
+<p>My first step was only measuring. This command, typed in the Terminal app, lists the size of each folder in your home folder and puts the biggest first:</p>
+<pre><code>du -xhd1 ~ | sort -rh | head</code></pre>
+<h2>What was filling the disk</h2>
+<p>The biggest single cause was build folders. When a program is compiled, which means turned from code into something the computer can run, the tools keep intermediate files so that the next build is faster. In Rust projects this folder is called target.</p>
+<p>Seven Rust projects held about 45 GB of these files. The videos were not the problem: one finished package, a five minute video with two Shorts, takes only about 34 MB.</p>
+<figure><img src="scene-6.png" width="1280" height="600" loading="lazy" alt="Chart: Build folder sizes. Largest project 18.9 GB, Second largest 12.4 GB, Omni 6.6 GB"></figure>
+<h2>Four checks before deleting</h2>
+<p>A big folder is not automatically a useless folder. Before I removed anything, I asked:</p>
+<ul><li>Is it really a build folder?</li><li>Is any file in it tracked by git, the tool that keeps the history of my code?</li><li>Are there databases or key files inside?</li><li>Is a program running from it?</li></ul>
+<h2>What the checks found</h2>
+<p>No such files turned up. One limit: I did not search the deepest intermediate folders.</p>
+<p>For my own video program I kept the finished program files and removed only the intermediate ones.</p>
+<figure><img src="scene-10.png" width="1280" height="600" loading="lazy" alt="Cleaning Omni&#39;s build folder. Omni target: Six point six gigabytes, then Keep: Finished program files stay, then Remove: Intermediate files only"></figure>
+<h2>The result</h2>
+<p>Free space went from 2.8 GB to 9.1 GB after cleaning the first project, and to 48.4 GB after six more. The cost is time: the next build of each project is slow, because everything is compiled again. Nothing else was lost.</p>
+<figure><img src="scene-11.png" width="1280" height="600" loading="lazy" alt="Chart: Free disk space. Start 2.8 GB, After Omni 9.1 GB, After six more 48.4 GB"></figure>
+<h2>The mistake: an empty result is not a clean result</h2>
+<p>My first measuring script printed nothing. It used a command called timeout, which macOS does not have. The empty result looked like &quot;nothing found&quot;, but it meant the check never ran.</p>
+<p>If a check comes back empty, make sure it ran before you believe it.</p>
+<figure><img src="scene-14.png" width="1280" height="600" loading="lazy" alt="Why the script went silent. Script runs: First measuring attempt, then Calls timeout: Not on macOS, then Command fails: No error noticed, then Prints nothing: Empty output"></figure>
+<h2>What I left alone</h2>
+<p>Some big folders stayed: phone emulator data (6.6 GB), voice models of another app (5.9 GB), local AI models (4.2 GB), a phone simulator (3.7 GB) and the browser cache (3.2 GB). A list of sizes cannot tell you what you still need. Only you can.</p>
+<p>I also set up a warning: my video program sends a message to my phone when less than 5 GB is free. It has not been triggered yet.</p>
+<h2>The same method without code</h2>
+<p>You do not need to write code to use this:</p>
+<ul><li>Measure first and sort by size.</li><li>Ask of each folder: can this be made again automatically?</li><li>Delete only those.</li><li>Leave anything that might hold the only copy of something.</li></ul>
+</div></article></main>
+<footer class="end"><div class="wrap">
+<p>Automation for people who run a business alone. Built for real, measured, with the receipt.</p>
+<p>Posts are written with AI from the owner's own build notes, checked against those notes, and approved by the owner before they go online.</p>
+<p><a href="../feed.xml">Feed</a></p>
+</div></footer>
+</body>
+</html>

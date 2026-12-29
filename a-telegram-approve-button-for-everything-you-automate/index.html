@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Telegram Approve Button for Everything You Automate</title>
+<meta name="description" content="My videos are made automatically, but nothing goes public until I tap a button on my phone. How the free bot works, how I tested it and what it missed.">
+<link rel="canonical" href="https://automatesolo-blog.github.io/a-telegram-approve-button-for-everything-you-automate/">
+<meta property="og:title" content="A Telegram Approve Button for Everything You Automate">
+<meta property="og:description" content="My videos are made automatically, but nothing goes public until I tap a button on my phone. How the free bot works, how I tested it and what it missed.">
+<meta property="og:url" content="https://automatesolo-blog.github.io/a-telegram-approve-button-for-everything-you-automate/">
+<meta property="og:image" content="https://automatesolo-blog.github.io/a-telegram-approve-button-for-everything-you-automate/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="AutomateSolo" href="../feed.xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"AutomateSolo","url":"https://www.youtube.com/@AutomateSolo"},"datePublished":"2026-12-29T09:36:57Z","description":"My videos are made automatically, but nothing goes public until I tap a button on my phone. How the free bot works, how I tested it and what it missed.","headline":"A Telegram Approve Button for Everything You Automate","image":"https://automatesolo-blog.github.io/a-telegram-approve-button-for-everything-you-automate/cover.png","url":"https://automatesolo-blog.github.io/a-telegram-approve-button-for-everything-you-automate/"}</script>
+</head>
+<body style="--brand:rgb(255,138,61)">
+<header class="top"><div class="wrap wide"><a class="name" href="../">AUTOMATESOLO</a><a href="https://www.youtube.com/@AutomateSolo">YouTube</a></div></header>
+<main><article>
+<div class="hero"><div class="wrap"><h1>A Telegram Approve Button for Everything You Automate</h1><p class="meta"><time datetime="2026-12-29T09:36:57Z">December 29, 2026</time></p></div></div>
+<div class="wrap">
+<div class="box"><strong>The short answer</strong><p>Put one approve button on your phone in front of anything that goes public, and make no answer mean no. In my first real run, one long video and two Shorts were uploaded 29 seconds after my tap. The bot costs $0.</p></div>
+<div class="receipt"><div class="big">AutomateSolo</div><dl>
+<div><dt>Request arrives</dt><dd>5 s</dd></div>
+<div><dt>I tap approve</dt><dd>7.5 min</dd></div>
+<div class="total"><dt>Uploaded in</dt><dd>29 s</dd></div>
+</dl></div>
+<h2>The problem</h2>
+<p>My program makes YouTube videos from my work notes. It writes, checks, speaks and draws them on its own. But I still had to open a desktop app to approve every one, and I asked myself: do I have to look at this every time?</p>
+<p>I considered removing the approval completely and decided against it for now. An earlier AI script had changed quotes and overstated a claim, and the automatic check only catches part of that. I plan to look at it again after about ten videos approved without changes.</p>
+<figure><img src="scene-3.png" width="1280" height="600" loading="lazy" alt="Where I approve. Before: Desktop. After: Phone."></figure>
+<h2>How the approve button works</h2>
+<p>The answer was a Telegram bot. Telegram is a free messaging app, and a bot is an automated account that can send messages and buttons. Creating one is free.</p>
+<p>When a video is ready, my phone gets the thumbnail, the videos, the script in English and Korean, and two buttons: approve and reject.</p>
+<figure><img src="scene-7.png" width="1280" height="600" loading="lazy" alt="What arrives on my phone. Thumbnail, then Videos: Long video and Shorts, then Script: English and Korean, then Approve or reject"></figure>
+<h2>The rules that make it safe</h2>
+<p>A button that publishes things should be hard to misuse, so I set these rules:</p>
+<ul><li>No answer means nothing is published.</li><li>Approving uploads the video as private with a scheduled time, so I can still cancel.</li><li>Only one person can approve. I linked my account once with a six digit code, and presses from anyone else are ignored.</li><li>If the video is made again, the old buttons stop working.</li><li>Pressing twice counts once.</li><li>The bot&#39;s key, which works like a password, stays in a file on the Mac. It is never in the chat or the code.</li></ul>
+<h2>Testing with a fake Telegram</h2>
+<p>Before touching the real bot, I ran a small fake Telegram server on the same Mac, with a copy of the data and with YouTube sign-in switched off. It pressed the button as a stranger, then as me, twice.</p>
+<p>Everything was decided correctly, but the second press replaced the message &quot;approved&quot; with &quot;already handled&quot;. Nothing had failed, yet it looked as if something had. I fixed the message.</p>
+<figure><img src="scene-14.png" width="1280" height="600" loading="lazy" alt="Test presses. Stranger presses: Ignored, then Owner presses: Approved, then Owner again: Counted once"></figure>
+<h2>The first real run</h2>
+<p>The request reached my phone 5 seconds after the video package was finished. I pressed approve about seven and a half minutes later. After 29 seconds, one long video and two Shorts were on YouTube as private videos with a publish time, each with English and Korean subtitles.</p>
+<p>I did not need the desktop app. I have not measured how much time the button saves compared with it.</p>
+<figure><img src="scene-21.png" width="1280" height="600" loading="lazy" alt="First real run. Package finished, then Request on phone: 5 seconds later, then I tap approve: About 7.5 minutes later"></figure>
+<h2>What the automatic check missed</h2>
+<p>Before I was asked, Claude Code, the AI coding assistant that writes my code, reviewed the result. It corrected a chart label that was cut off at the edge, a sentence that appeared twice in the description, and one inexact phrase.</p>
+<p>The automatic check had reported no problems left. It reads the text, not the picture, so it could not see the cut label. An approve button only helps if someone looks before pressing it.</p>
+<h2>What it costs</h2>
+<p>The bot costs $0 a month. This video package cost about $0.54 in paid services, including the fact check and one rewrite. An earlier package cost about $0.34 without them. I did not measure electricity.</p>
+<figure><img src="scene-26.png" width="1280" height="600" loading="lazy" alt="Chart: Paid cost per package. First package 34 cents, This package 54 cents, Telegram bot 0 cents"></figure>
+<h2>How to copy the idea</h2>
+<p>You do not have to write code for this. Tools such as n8n can also send a Telegram message with buttons and wait for the answer, though I have not tested that myself.</p>
+<p>Whatever you use, keep three rules: only you can approve, old buttons stop working, and no answer means no.</p>
+<figure><img src="scene-28.png" width="1280" height="600" loading="lazy" alt="Copy it without code. Content ready, then Telegram buttons: Approve and reject, then Wait for answer"></figure>
+</div></article></main>
+<footer class="end"><div class="wrap">
+<p>Automation for people who run a business alone. Built for real, measured, with the receipt.</p>
+<p>Posts are written with AI from the owner's own build notes, checked against those notes, and approved by the owner before they go online.</p>
+<p><a href="../feed.xml">Feed</a></p>
+</div></footer>
+</body>
+</html>
