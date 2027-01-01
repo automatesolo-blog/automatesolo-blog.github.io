@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Turn Work Notes Into a Blog With $0 Hosting</title>
+<meta name="description" content="I made my video notes double as blog posts on free hosting. Then the prepaid AI credit ran out before the first automatic post. What worked and what I skipped.">
+<link rel="canonical" href="https://automatesolo-blog.github.io/how-to-turn-work-notes-into-a-blog-with-0-hosting/">
+<meta property="og:title" content="How to Turn Work Notes Into a Blog With $0 Hosting">
+<meta property="og:description" content="I made my video notes double as blog posts on free hosting. Then the prepaid AI credit ran out before the first automatic post. What worked and what I skipped.">
+<meta property="og:url" content="https://automatesolo-blog.github.io/how-to-turn-work-notes-into-a-blog-with-0-hosting/">
+<meta property="og:image" content="https://automatesolo-blog.github.io/how-to-turn-work-notes-into-a-blog-with-0-hosting/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="AutomateSolo" href="../feed.xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"AutomateSolo","url":"https://www.youtube.com/@AutomateSolo"},"datePublished":"2027-01-01T21:04:37Z","description":"I made my video notes double as blog posts on free hosting. Then the prepaid AI credit ran out before the first automatic post. What worked and what I skipped.","headline":"How to Turn Work Notes Into a Blog With $0 Hosting","image":"https://automatesolo-blog.github.io/how-to-turn-work-notes-into-a-blog-with-0-hosting/cover.png","url":"https://automatesolo-blog.github.io/how-to-turn-work-notes-into-a-blog-with-0-hosting/"}</script>
+</head>
+<body style="--brand:rgb(92,205,255)">
+<header class="top"><div class="wrap wide"><a class="name" href="../">AUTOMATESOLO</a><a href="https://www.youtube.com/@AutomateSolo">YouTube</a></div></header>
+<main><article>
+<div class="hero"><div class="wrap"><h1>How to Turn Work Notes Into a Blog With $0 Hosting</h1><p class="meta"><time datetime="2027-01-01T21:04:37Z">January 1, 2027</time></p></div></div>
+<div class="wrap">
+<div class="box"><strong>The short answer</strong><p>Keep one set of notes and make every format from it. My blog is plain files on GitHub Pages, so hosting costs $0. The weak spot was the prepaid AI: its credit ran out, so 0 of my first 3 posts came from the automatic writer.</p></div>
+<div class="receipt"><div class="big">AutomateSolo</div><dl>
+<div><dt>By the automatic writer</dt><dd>0 posts</dd></div>
+<div><dt>By Claude Code</dt><dd>3 posts</dd></div>
+<div class="total"><dt>Online</dt><dd>3 posts</dd></div>
+</dl></div>
+<h2>The problem</h2>
+<p>My program already turned my work notes into videos. But people who search for text never find a video, and writing a separate blog by hand is one more job. I work alone, so one more job matters.</p>
+<p>The notes already held the problem, the failures and the numbers. I wanted the same notes to produce both the video and the post.</p>
+<figure><img src="scene-2.png" width="1280" height="600" loading="lazy" alt="One source, two results. Notes: 1 set. Made from them: 2."></figure>
+<h2>How the blog works</h2>
+<p>The program turns the notes into a post and builds the page around it, with the video, its charts and a receipt of the numbers.</p>
+<p>The pages are plain HTML and CSS, the basic files every web browser reads. There is no database, which would be a separate program that stores the content. The files sit on GitHub Pages, a service that puts simple pages online, and that costs $0.</p>
+<figure><img src="scene-3.png" width="1280" height="600" loading="lazy" alt="From notes to a page. Work notes, then Blog post, then Video, charts, receipt"></figure>
+<h2>Nothing goes online without an answer</h2>
+<p>Before anything is published, I get a question on my phone in Telegram, a messaging app. These are the rules:</p>
+<ul><li>One answer covers a new video and its post.</li><li>A post normally waits until its video is public.</li><li>No answer means nothing is published.</li></ul>
+<h2>Testing it away from the real website</h2>
+<p>I tested the publishing part with a fake Telegram server, a copy of the data and a local folder in place of the website, so a mistake could not reach the public.</p>
+<p>Three posts were approved in the test, and only one had a video marked as public. Only that one was published. Button presses from a stranger were ignored, and running it a second time published nothing twice.</p>
+<figure><img src="scene-9.png" width="1280" height="600" loading="lazy" alt="The test. Approved: 3. Published: 1."></figure>
+<h2>What went wrong: the AI credit ran out</h2>
+<p>The publishing part passed its test. The automatic writer could not run at all. The AI service behind it is prepaid, and the credit was used up:</p>
+<pre><code>Your credit balance is too low to access the Anthropic API.</code></pre>
+<h2>What I did instead, and what it skipped</h2>
+<p>Claude Code, the AI coding assistant that writes my program, wrote the first three posts from the same notes. That worked, but it skipped a safety step: the automatic fact check did not run on those posts.</p>
+<p>The approval message on my phone said so. I would keep that rule in any system. If a check did not run, the person approving should know before they press the button.</p>
+<figure><img src="scene-15.png" width="1280" height="600" loading="lazy" alt="What was skipped. Posts written: 3. Automatic fact checks: 0."></figure>
+<h2>Two smaller changes</h2>
+<p>The pages first had a different color than the video thumbnails. Now each page takes its color from the thumbnail.</p>
+<p>I also changed the timing once. I approved the three posts, and they went online before their videos were public. A page leaves out a video that is still private, and the program adds it once the video is public. At the time of writing, I had tested that last step only with a local copy.</p>
+<h2>What I have not measured</h2>
+<p>I have no visitor numbers yet, and I do not know what an automatically written post costs, because none has been written.</p>
+<h2>How to copy the idea</h2>
+<p>Start with the notes, not the tool. You can do this with any writing tool you already use:</p>
+<ul><li>After each piece of work, write down the problem, what failed and the numbers.</li><li>Make every format from that one file.</li><li>Put your own approval in front of anything public.</li><li>List every prepaid or expiring service your automation depends on, and write down what happens when each one stops.</li></ul>
+<h2>Watch the build</h2>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/XlJOZ5v68Qs" title="How to Turn Work Notes Into a Blog With $0 Hosting" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>
+</div></article></main>
+<footer class="end"><div class="wrap">
+<p>Automation for people who run a business alone. Built for real, measured, with the receipt.</p>
+<p>Posts are written with AI from the owner's own build notes, checked against those notes, and approved by the owner before they go online.</p>
+<p><a href="../feed.xml">Feed</a></p>
+</div></footer>
+</body>
+</html>
